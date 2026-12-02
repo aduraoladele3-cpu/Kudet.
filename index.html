@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><meta name="description" content="KUDET — your movie world">
+<title>KUDET — Your Movie World</title>
+<style>
+:root{--bg:#090b12;--panel:#151a27;--muted:#aab2c2;--red:#f0445e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7fb;font-family:Arial,system-ui,sans-serif}
+header{position:sticky;top:0;background:#090b12ed;border-bottom:1px solid #ffffff18;padding:17px 4%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:900;letter-spacing:2px}.logo span{color:var(--red)}nav{display:flex;gap:22px}nav a{color:#c4cad5;text-decoration:none;font-size:14px}
+.hero{padding:70px 5%;background:radial-gradient(ellipse at 80% 15%,#f0445e44,transparent 40%),linear-gradient(120deg,#151b2a,#090b12)}
+.kicker{color:#ff8b9b;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(42px,8vw,76px);line-height:.98;letter-spacing:-3px;margin:16px 0}
+.hero p{max-width:540px;color:var(--muted);line-height:1.7}.btn{display:inline-block;margin-top:18px;padding:13px 19px;background:var(--red);color:white;border:0;border-radius:9px;font-weight:bold;text-decoration:none;cursor:pointer}
+main{width:min(1100px,92%);margin:38px auto 70px}h2{font-size:25px}.search{width:100%;padding:14px;background:var(--panel);border:1px solid #ffffff20;border-radius:9px;color:white;margin:12px 0 15px}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:12px}.chip{background:var(--panel);color:#c4cad5;border:1px solid #ffffff20;border-radius:30px;padding:10px 15px;white-space:nowrap;cursor:pointer}.chip.active{background:var(--red);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:var(--panel);border:1px solid #ffffff12;border-radius:12px;overflow:hidden;cursor:pointer}.poster{height:210px;padding:15px;display:flex;align-items:end;position:relative;background:linear-gradient(140deg,#77354a,#171b2b)}.poster:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#0009)}.poster strong{position:relative;z-index:1;font-size:22px;text-transform:uppercase}.info{padding:13px}.info h3{margin:0 0 7px;font-size:16px}.meta{color:var(--muted);font-size:12px}.genre{color:#ff9aaa}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px;background:var(--panel);border-radius:10px}
+.note{margin-top:30px;color:var(--muted);font-size:13px;line-height:1.7;border:1px solid #ffffff18;padding:17px;border-radius:10px}
+footer{border-top:1px solid #ffffff18;padding:24px 4%;color:var(--muted);font-size:13px}
+dialog{background:var(--panel);color:white;border:1px solid #ffffff25;border-radius:14px;width:min(480px,92%);padding:24px}dialog::backdrop{background:#000b}dialog p{color:var(--muted);line-height:1.6}
+@media(max-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:580px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}.poster{height:165px}.poster strong{font-size:18px}.hero{padding:52px 5%}nav{gap:13px;font-size:12px}}
+</style></head>
+<body>
+<header><a class="logo" href="#" style="color:white;text-decoration:none">KU<span>DET</span></a><nav><a href="#home">Home</a><a href="#movies">Movies</a><a href="#about">About</a></nav></header>
+<section class="hero" id="home"><div class="kicker">Your movie world</div><h1>FIND YOUR<br><span style="color:var(--red)">NEXT</span> MOVIE.</h1><p>Discover movie picks, explore different genres and find something great to watch. Welcome to KUDET.</p><a class="btn" href="#movies">Explore movies →</a></section>
+<main id="movies"><div class="kicker">Browse the collection</div><h2>Movies for every mood</h2><input class="search" id="search" placeholder="Search movie titles or genres..." aria-label="Search movies"><div class="filters" id="filters">
+<button class="chip active" data-g="All">All movies</button><button class="chip" data-g="Action">Action</button><button class="chip" data-g="Comedy">Comedy</button><button class="chip" data-g="Drama">Drama</button><button class="chip" data-g="Horror">Horror</button><button class="chip" data-g="Romance">Romance</button></div>
+<div class="grid" id="grid"></div>
+<div class="note" id="about"><b style="color:white">About KUDET</b><br>KUDET is a movie discovery website. The titles shown are fictional demo entries to help you preview the design. Replace them with real movie information and official trailer links you have permission to use. Only stream or distribute films when you have the necessary rights.</div>
+</main><footer>© <span id="year"></span> KUDET. Made for movie lovers.</footer>
+<dialog id="modal"><h2 id="mt"></h2><div class="meta" id="mm"></div><p id="md"></p><button class="btn" onclick="document.getElementById('modal').close()">Close</button></dialog>
+<script>
+const movies=[
+{t:"Shadow Run",g:"Action",y:2025,r:"8.1",d:"A former courier is pulled into one last high-stakes mission across a city that never sleeps.",c:"#763447"},
+{t:"Weekend Mix-Up",g:"Comedy",y:2024,r:"7.6",d:"A harmless weekend plan turns into a chain of funny misunderstandings among old friends.",c:"#98652c"},
+{t:"The Long Road",g:"Drama",y:2025,r:"8.4",d:"A young dreamer returns home and discovers what family, courage and second chances mean.",c:"#28566a"},
+{t:"After Midnight",g:"Horror",y:2024,r:"7.2",d:"Strange events begin after a group of friends checks into an isolated guest house.",c:"#263b39"},
+{t:"Letters in June",g:"Romance",y:2025,r:"7.9",d:"Two strangers begin exchanging letters and slowly find an unexpected connection.",c:"#934b63"},
+{t:"Final Mission",g:"Action",y:2023,r:"7.8",d:"An elite rescue team races against time to complete a dangerous operation.",c:"#67502b"}];
+let genre="All";const grid=document.getElementById("grid"),search=document.getElementById("search");
+function render(){let q=search.value.toLowerCase().trim(),list=movies.filter(m=>(genre==="All"||m.g===genre)&&(m.t+" "+m.g+" "+m.y).toLowerCase().includes(q));
+grid.innerHTML=list.length?list.map((m,i)=>`<article class="card" data-i="${movies.indexOf(m)}" tabindex="0"><div class="poster" style="background:linear-gradient(140deg,${m.c},#171b2b)"><strong>${m.t}</strong></div><div class="info"><h3>${m.t}</h3><div class="meta"><span class="genre">${m.g}</span> · ${m.y} · ★ ${m.r}</div></div></article>`).join(""):'<div class="empty">No movies found. Try another search or genre.</div>';
+grid.querySelectorAll(".card").forEach(card=>{let open=()=>{let m=movies[card.dataset.i];document.getElementById("mt").textContent=m.t;document.getElementById("mm").textContent=m.g+" · "+m.y+" · ★ "+m.r;document.getElementById("md").textContent=m.d;document.getElementById("modal").showModal()};card.onclick=open;card.onkeydown=e=>{if(e.key==="Enter")open()}})}
+document.getElementById("filters").onclick=e=>{if(!e.target.dataset.g)return;genre=e.target.dataset.g;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===e.target));render()};
+search.oninput=render;document.getElementById("year").textContent=new Date().getFullYear();render();
+</script></body></html>
