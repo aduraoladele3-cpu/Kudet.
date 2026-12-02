@@ -183,5 +183,56 @@ function filterCategory(c){
  });
 }
 </script>
-</body>
+<section id="movies" style="background:#080808;color:white;padding:30px 15px;font-family:Arial,sans-serif;">
+  <h2 style="color:#d4af37;text-align:center;">🎬 KUDET MOVIE LIBRARY</h2>
+  <p style="text-align:center;">Discover and enjoy amazing movies</p>
+
+  <input type="text" id="movieSearch" placeholder="Search for a movie..."
+  oninput="searchMovies()"
+  style="width:100%;padding:13px;border-radius:8px;">
+
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;">
+    <button onclick="filterMovies('All')">All Movies</button>
+    <button onclick="filterMovies('Nollywood')">Nollywood</button>
+    <button onclick="filterMovies('Hollywood')">Hollywood</button>
+    <button onclick="filterMovies('Bollywood')">Bollywood</button>
+  </div>
+
+  <div id="movieGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;"></div>
+</section>
+
+<script>
+const kudetMovies = [];
+
+function displayMovies(list) {
+  const grid = document.getElementById("movieGrid");
+  grid.innerHTML = list.length ? "" : "<p>No movies available yet. Check back soon!</p>";
+
+  list.forEach(movie => {
+    grid.innerHTML += `
+      <div style="background:#181818;padding:10px;border-radius:10px;">
+        <img src="${movie.poster}" alt="${movie.title}"
+        style="width:100%;height:190px;object-fit:cover;border-radius:7px;">
+        <h3 style="color:#d4af37;">${movie.title}</h3>
+        <p>${movie.category}</p>
+        <p>${movie.description}</p>
+        ${movie.download ? `<a href="${movie.download}" style="color:#d4af37;">Download Movie</a>` : ""}
+      </div>`;
+  });
+}
+
+function filterMovies(category) {
+  displayMovies(category === "All" ? kudetMovies :
+    kudetMovies.filter(m => m.category === category));
+}
+
+function searchMovies() {
+  const term = document.getElementById("movieSearch").value.toLowerCase();
+  displayMovies(kudetMovies.filter(m =>
+    m.title.toLowerCase().includes(term)));
+}
+
+displayMovies(kudetMovies);
+</script>
+</body>body>
 </html>
